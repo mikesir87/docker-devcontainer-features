@@ -1,0 +1,63 @@
+{
+    "name": "Docker CLI plugins",
+    "id": "docker-cli-plugins",
+    "version": "0.1.0",
+    "description": "A feature to provide Docker CLI plugins",
+    "postCreateCommand": "/usr/local/bin/setup-docker-cli-plugins.sh",
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1"
+    ],
+    "containerEnv": {
+        "MODEL_RUNNER_HOST": "http://model-runner.docker.internal",
+        "DOCKER_SANDBOXES_API": "tcp://host.docker.internal:23224"
+    },
+    "options": {
+        "install-scout": {
+            "type": "boolean",
+            "default": false,
+            "description": "Install the `docker scout` plugin?"
+        },
+        "scout-version": {
+            "type": "string",
+            "default": "latest",
+            "description": "The version of the `docker scout` plugin to install",
+            "proposals": ["latest", "1.18.4"]
+        },
+        
+        "install-mcp": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install the `docker mcp` plugin?"
+        },
+        "mcp-version": {
+            "type": "string",
+            "default": "v0.27.0",
+            "description": "The version of the `docker mcp` plugin to install",
+            "proposals": ["v0.27.0"]
+        },
+        
+        "install-model-runner": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install the `docker model` plugin?"
+        },
+        "model-runner-version": {
+            "type": "string",
+            "default": "v1.0.0",
+            "description": "The version of the `docker model` plugin to install",
+            "proposals": ["v1.0.0"]
+        },
+        
+        "install-sandbox": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install the `docker sandbox` plugin?"
+        },
+        "sandbox-version": {
+            "type": "string",
+            "default": "latest",
+            "description": "The version of the `docker sandbox` plugin to install",
+            "proposals": ["latest", "v0.6.0"]
+        }
+    }
+}

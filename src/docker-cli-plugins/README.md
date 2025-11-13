@@ -1,7 +1,7 @@
 
-# My Favorite Color (color)
+# Docker CLI plugins
 
-A feature to remind you of your favorite color
+A feature that installs Docker CLI plugins for Scout, Model Runner, MCP, and Sandboxes
 
 ## Example Usage
 
